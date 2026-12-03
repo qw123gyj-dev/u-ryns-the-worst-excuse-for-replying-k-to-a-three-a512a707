@@ -92,6 +92,10 @@ const CANDIDATES: Candidate[] = [
     text: "Your three paragraphs deserved a reply so thoughtful it needed its own table of contents, then my courage filed for bankruptcy and left me with k.",
   },
   {
+    id: "courage-retirement",
+    text: "I read your message twice, drafted a reply worthy of it, then my courage took one look at the send button and filed for early retirement: k.",
+  },
+  {
     id: "thumb-bankruptcy",
     text: "I read all three paragraphs twice, felt every word, and then my thumb filed for emotional bankruptcy and settled out of court for one letter.",
   },
@@ -609,7 +613,12 @@ function scorePunchline(c: Candidate): number {
   if (chars > MAX_CHARS) return 0;
   let score = 5;
   if (chars >= 100 && chars <= 180) score += 2;
-  else if (chars >= 60) score += 1;
+  else if ((chars >= 60 && chars <= 99) || (chars >= 181 && chars <= 220))
+    score += 1;
+  // Outside 60–220 the line is either too thin to hold a setup
+  // and a twist, or so long it rambles past the joke: no band
+  // bonus. (The old `chars >= 60` check wrongly gave the +1 to
+  // 221–280 character lines as well.)
   score += endStrength(c.text);
   return Math.min(10, score);
 }
